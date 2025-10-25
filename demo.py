@@ -4,7 +4,7 @@ import ollama
 # Load the dataset
 
 dataset = []
-with open('cat-facts.txt', 'r') as file:
+with open('cat-facts.txt', 'r',encoding="utf8") as file:
   dataset = file.readlines()
   print(f'Loaded {len(dataset)} entries')
 
@@ -56,11 +56,13 @@ print('Retrieved knowledge:')
 for chunk, similarity in retrieved_knowledge:
   print(f' - (similarity: {similarity:.2f}) {chunk}')
 
+context_text = '\n'.join([f' - {chunk}' for chunk, similarity in retrieved_knowledge])
 instruction_prompt = f'''You are a helpful chatbot.
 Use only the following pieces of context to answer the question. Don't make up any new information:
-{'\n'.join([f' - {chunk}' for chunk, similarity in retrieved_knowledge])}
+{context_text}
 '''
 # print(instruction_prompt)
+
 
 stream = ollama.chat(
   model=LANGUAGE_MODEL,
